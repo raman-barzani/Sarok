@@ -1,0 +1,189 @@
+/* ------------------------------------------------------------------
+   Office of President Masoud Barzani — diplomatic design system
+   ------------------------------------------------------------------ */
+
+@theme {
+  --color-navy-950: #061428;
+  --color-navy-900: #0a1f3c;
+  --color-navy-800: #102a4e;
+  --color-navy-700: #1a3a66;
+  --color-gold-600: #a07a2c;
+  --color-gold-500: #b8913a;
+  --color-gold-400: #cfae63;
+  --color-gold-200: #ecdcb4;
+  --color-stone-50: #faf8f4;
+  --color-stone-100: #f4f1ea;
+  --color-stone-200: #e7e1d4;
+  --color-ink: #141922;
+  --color-ink-soft: #4a5263;
+  --color-kurd-red: #ed2024;
+  --color-kurd-green: #278e43;
+  --color-kurd-sun: #febd11;
+}
+
+:root {
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --header-h: 7.5rem;
+}
+
+/* Arabic-script languages: Arabic + Kurdish Sorani */
+.lang-rtl {
+  --font-display: 'Noto Naskh Arabic', 'K24BOLD', serif;
+  --font-ui: 'Noto Kufi Arabic', 'Noto Naskh Arabic', sans-serif;
+  --font-body: 'Noto Naskh Arabic', serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+.site-root {
+  font-family: var(--font-ui);
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-ui {
+  font-family: var(--font-ui);
+}
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Small uppercase label used across the site (whitehouse.gov style eyebrow) */
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.lang-rtl .eyebrow {
+  letter-spacing: 0;
+  font-size: 0.875rem;
+  text-transform: none;
+}
+
+/* Kurdistan flag band: red, white, green with the 21-ray sun */
+.tricolor {
+  height: 18px;
+  background:
+    url('./kurdistan-sun.svg') center / 14px 14px no-repeat,
+    linear-gradient(
+      to bottom,
+      var(--color-kurd-red) 0 33.333%,
+      #ffffff 33.333% 66.666%,
+      var(--color-kurd-green) 66.666% 100%
+    );
+}
+
+/* Thin gold rule with a centred diamond */
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold-500);
+}
+.gold-rule::before,
+.gold-rule::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* Long-form reading */
+.prose-diplomatic p {
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  line-height: 1.85;
+  color: #2a303b;
+  margin: 0 0 1.5rem;
+}
+.lang-rtl .prose-diplomatic p {
+  font-size: 1.25rem;
+  line-height: 2.05;
+}
+.prose-diplomatic > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 4.25rem;
+  line-height: 0.9;
+  padding: 0.4rem 0.6rem 0 0;
+  color: var(--color-navy-900);
+  font-weight: 700;
+}
+.lang-rtl .prose-diplomatic > p:first-of-type::first-letter {
+  float: none;
+  font-size: inherit;
+  padding: 0;
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* Image hover zoom inside cards */
+.zoom-img {
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.group:hover .zoom-img {
+  transform: scale(1.045);
+}
+
+/* Link underline animation */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 300ms ease;
+}
+[dir='rtl'] .link-line {
+  background-position: 100% 100%;
+}
+.group:hover .link-line,
+.link-line:hover {
+  background-size: 100% 1px;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-gold-200);
+  color: var(--color-navy-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .zoom-img {
+    transition: none;
+  }
+}

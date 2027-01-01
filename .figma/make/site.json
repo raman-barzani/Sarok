@@ -1,0 +1,15 @@
+{
+  "title": "President Masoud Barzani",
+  "description": "Official website of President Masoud Barzani: biography, activities, messages, condolences and books in Kurdish, Arabic and English.",
+  "language": "ckb",
+  "robots": {
+    "index": true
+  },
+  "icons": {
+    "icon": "/.figma/make/favicon.png"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
